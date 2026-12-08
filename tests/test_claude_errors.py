@@ -1,7 +1,7 @@
 """Both Claude stages must tell a broken article apart from a broken account."""
 
 import anthropic
-import httpx
+import httpx2 as httpx
 import pytest
 
 from pib_agent.claude_errors import is_account_level

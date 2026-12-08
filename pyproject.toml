@@ -9,11 +9,12 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.19.1",
-    "anthropic>=0.121.0",
+    "anthropic>=2,<3",
     "apscheduler>=3.11.0",
     "beautifulsoup4>=4.15.0",
     "fastapi>=0.141.1",
     "httpx>=0.28.1",
+    "httpx2>=2.0",
     "lxml>=6.1.1",
     "numpy>=2.5.2",
     "psycopg[binary]>=3.2.12",
@@ -47,6 +48,9 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+# Pinned to today's default: pytest-asyncio warns it will change this, and a
+# wider scope would share one event loop across fixtures that assume their own.
+asyncio_default_fixture_loop_scope = "function"
 # Live tests hit the real PIB site, so they're excluded from the default run
 # (offline, no network flakiness in CI) — run them with `pytest -m live`.
 addopts = "-m 'not live'"

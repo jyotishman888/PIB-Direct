@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 
-import httpx
+import httpx2 as httpx
 import pytest
 from anthropic import APIConnectionError
 
